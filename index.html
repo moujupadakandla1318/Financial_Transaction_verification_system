@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Transaction Verification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Financial Transaction Verification System</h1>
+        <p class="subtitle">Educational prototype for checking and recording transactions</p>
+
+        <section class="card">
+            <h2>Verify a Transaction</h2>
+            <form id="transaction-form">
+                <label for="sender">Sender name</label>
+                <input id="sender" name="sender" type="text" required maxlength="100">
+
+                <label for="receiver">Receiver name</label>
+                <input id="receiver" name="receiver" type="text" required maxlength="100">
+
+                <label for="amount">Amount (₹)</label>
+                <input id="amount" name="amount" type="number" min="0.01" step="0.01" required>
+
+                <button type="submit">Verify Transaction</button>
+            </form>
+            <div id="result" class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="card">
+            <div class="history-heading">
+                <h2>Transaction History</h2>
+                <button id="refresh-button" class="secondary" type="button">Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Sender</th><th>Receiver</th><th>Amount</th><th>Status</th><th>Risk</th></tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <tr><td colspan="6">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <p class="note">Demo only: this application does not connect to a bank or transfer money.</p>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
